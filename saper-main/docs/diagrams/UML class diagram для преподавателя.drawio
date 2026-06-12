@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-05-19T02:14:11.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram name="UML class diagram" id="UML_class_diagram">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="note1" value="UML reflects the implemented Flutter MVP: AppController coordinates GameService, StorageService and AutoSaveService; Flame renders the board." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="620" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="User" value="&lt;div style='text-align:left'&gt;&lt;b&gt;User&lt;/b&gt;&lt;br&gt;&lt;br&gt;- userId: String&lt;br&gt;- nickname: String&lt;br&gt;- createdAt: DateTime&lt;br&gt;- lastLoginAt: DateTime&lt;br&gt;&lt;br&gt;+ validateNickname(nickname: String): bool&lt;br&gt;+ updateLastLogin(): void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="70" y="140" width="280" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="Settings" value="&lt;div style='text-align:left'&gt;&lt;b&gt;Settings&lt;/b&gt;&lt;br&gt;&lt;br&gt;- settingsId: String&lt;br&gt;- userId: String&lt;br&gt;- theme: String&lt;br&gt;- soundOn: bool&lt;br&gt;- platformId: String&lt;br&gt;- assetPath: String&lt;br&gt;&lt;br&gt;+ changeTheme(theme: String): void&lt;br&gt;+ toggleSound(): void&lt;br&gt;+ changePlatform(platform: Platform): void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="410" y="140" width="280" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="Platform" value="&lt;div style='text-align:left'&gt;&lt;b&gt;Platform&lt;/b&gt;&lt;br&gt;&lt;br&gt;- platformId: String&lt;br&gt;- name: String&lt;br&gt;- screenWidth: int&lt;br&gt;- screenHeight: int&lt;br&gt;- assetPath: String&lt;br&gt;&lt;br&gt;+ getCellSize(difficulty: Difficulty): double&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="750" y="140" width="280" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="Difficulty" value="&lt;div style='text-align:left'&gt;&lt;b&gt;Difficulty&lt;/b&gt;&lt;br&gt;&lt;br&gt;- difficultyId: String&lt;br&gt;- name: String&lt;br&gt;- fieldWidth: int&lt;br&gt;- fieldHeight: int&lt;br&gt;- minesCount: int&lt;br&gt;&lt;br&gt;+ getCellsCount(): int&lt;br&gt;+ getSafeCellsCount(): int&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="140" width="280" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="GameSession" value="&lt;div style='text-align:left'&gt;&lt;b&gt;GameSession&lt;/b&gt;&lt;br&gt;&lt;br&gt;- sessionId: String&lt;br&gt;- userId: String&lt;br&gt;- difficulty: Difficulty&lt;br&gt;- minefield: Minefield&lt;br&gt;- startTime: DateTime&lt;br&gt;- endTime: DateTime?&lt;br&gt;- duration: int&lt;br&gt;- status: String&lt;br&gt;- result: String&lt;br&gt;- score: int&lt;br&gt;- openedCellsCount: int&lt;br&gt;- flaggedCellsCount: int&lt;br&gt;- firstClickDone: bool&lt;br&gt;- actionMode: String&lt;br&gt;&lt;br&gt;+ start(): void&lt;br&gt;+ openCell(x: int, y: int): void&lt;br&gt;+ toggleFlag(x: int, y: int): void&lt;br&gt;+ switchActionMode(mode: String): void&lt;br&gt;+ updateDuration(): void&lt;br&gt;+ calculateScore(): int&lt;br&gt;+ finishGame(result: String): void&lt;br&gt;+ isCompleted(): bool&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="70" y="430" width="360" height="390" as="geometry" />
+        </mxCell>
+        <mxCell id="Minefield" value="&lt;div style='text-align:left'&gt;&lt;b&gt;Minefield&lt;/b&gt;&lt;br&gt;&lt;br&gt;- fieldWidth: int&lt;br&gt;- fieldHeight: int&lt;br&gt;- minesCount: int&lt;br&gt;- cells: List&amp;lt;Cell&amp;gt;&lt;br&gt;- isGenerated: bool&lt;br&gt;&lt;br&gt;+ generate(firstClickX: int, firstClickY: int): void&lt;br&gt;+ placeMines(excludeX: int, excludeY: int): void&lt;br&gt;+ calculateNeighborMines(): void&lt;br&gt;+ getCell(x: int, y: int): Cell&lt;br&gt;+ openCell(x: int, y: int): void&lt;br&gt;+ toggleFlag(x: int, y: int): void&lt;br&gt;+ openEmptyArea(x: int, y: int): void&lt;br&gt;+ getNeighbors(x: int, y: int): List&amp;lt;Cell&amp;gt;&lt;br&gt;+ allSafeCellsOpened(): bool&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="500" y="430" width="380" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="Cell" value="&lt;div style='text-align:left'&gt;&lt;b&gt;Cell&lt;/b&gt;&lt;br&gt;&lt;br&gt;- cellId: String&lt;br&gt;- x: int&lt;br&gt;- y: int&lt;br&gt;- hasMine: bool&lt;br&gt;- isOpened: bool&lt;br&gt;- isFlagged: bool&lt;br&gt;- nearMinsCnt: int&lt;br&gt;&lt;br&gt;+ open(): void&lt;br&gt;+ toggleFlag(): void&lt;br&gt;+ revealMine(): void&lt;br&gt;+ canBeOpened(): bool&lt;br&gt;+ canBeFlagged(): bool&lt;br&gt;+ isEmpty(): bool&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="950" y="430" width="300" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="SaveState" value="&lt;div style='text-align:left'&gt;&lt;b&gt;SaveState&lt;/b&gt;&lt;br&gt;&lt;br&gt;- saveId: String&lt;br&gt;- userId: String&lt;br&gt;- sessionId: String&lt;br&gt;- timestamp: DateTime&lt;br&gt;- fieldState: String&lt;br&gt;- duration: int&lt;br&gt;- score: int&lt;br&gt;- status: String&lt;br&gt;- actionMode: String&lt;br&gt;&lt;br&gt;+ createFromSession(session: GameSession): SaveState&lt;br&gt;+ restoreSession(): GameSession&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="70" y="900" width="360" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="Statistics" value="&lt;div style='text-align:left'&gt;&lt;b&gt;Statistics&lt;/b&gt;&lt;br&gt;&lt;br&gt;- statsId: String&lt;br&gt;- userId: String&lt;br&gt;- difficultyId: String&lt;br&gt;- bestTime: int&lt;br&gt;- bestScore: int&lt;br&gt;- totalWins: int&lt;br&gt;- totalLosses: int&lt;br&gt;- totalGames: int&lt;br&gt;- winRate: double&lt;br&gt;&lt;br&gt;+ updateAfterGame(session: GameSession): void&lt;br&gt;+ isNewBestTime(duration: int): bool&lt;br&gt;+ isNewBestScore(score: int): bool&lt;br&gt;+ calculateWinRate(): double&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="500" y="900" width="390" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="GameService" value="&lt;div style='text-align:left'&gt;&lt;b&gt;GameService&lt;/b&gt;&lt;br&gt;&lt;br&gt;- currentSession: GameSession?&lt;br&gt;&lt;br&gt;+ createSession(user: User, difficulty: Difficulty): GameSession&lt;br&gt;+ openCell(x: int, y: int): void&lt;br&gt;+ toggleFlag(x: int, y: int): void&lt;br&gt;+ switchActionMode(mode: String): void&lt;br&gt;+ checkWinCondition(): bool&lt;br&gt;+ finishGame(result: String): void&lt;br&gt;+ saveGame(): SaveState&lt;br&gt;+ restoreGame(saveState: SaveState): GameSession&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="960" y="900" width="430" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="StorageService" value="&lt;div style='text-align:left'&gt;&lt;b&gt;StorageService&lt;/b&gt;&lt;br&gt;&lt;br&gt;- storageType: String&lt;br&gt;&lt;br&gt;+ saveUser(user: User): void&lt;br&gt;+ getUserByNickname(nickname: String): User?&lt;br&gt;+ saveSettings(settings: Settings): void&lt;br&gt;+ getSettings(userId: String): Settings&lt;br&gt;+ saveState(saveState: SaveState): void&lt;br&gt;+ getSaveState(userId: String): SaveState?&lt;br&gt;+ deleteSaveState(userId: String): void&lt;br&gt;+ saveStatistics(statistics: Statistics): void&lt;br&gt;+ getStatistics(userId: String): List&amp;lt;Statistics&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1460" y="430" width="420" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="AppController" value="&lt;div style='text-align:left'&gt;&lt;b&gt;AppController&lt;/b&gt;&lt;br&gt;&lt;br&gt;- currentUser: User?&lt;br&gt;- settings: Settings?&lt;br&gt;- activeSession: GameSession?&lt;br&gt;- statistics: List&amp;lt;Statistics&amp;gt;&lt;br&gt;- storageService: StorageService&lt;br&gt;- gameService: GameService&lt;br&gt;- autoSaveService: AutoSaveService&lt;br&gt;&lt;br&gt;+ initialize(): Future&amp;lt;void&amp;gt;&lt;br&gt;+ login(nickname: String): Future&amp;lt;ValidationResult&amp;gt;&lt;br&gt;+ logoutConfirmed(): Future&amp;lt;void&amp;gt;&lt;br&gt;+ startGame(difficulty: Difficulty): void&lt;br&gt;+ openCell(row: int, column: int): Future&amp;lt;void&amp;gt;&lt;br&gt;+ toggleFlag(row: int, column: int): Future&amp;lt;void&amp;gt;&lt;br&gt;+ saveOnLifecyclePause(): Future&amp;lt;void&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="70" width="430" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="AutoSaveService" value="&lt;div style='text-align:left'&gt;&lt;b&gt;AutoSaveService&lt;/b&gt;&lt;br&gt;&lt;br&gt;- interval: Duration&lt;br&gt;- session: GameSession?&lt;br&gt;&lt;br&gt;+ start(session: GameSession): void&lt;br&gt;+ updateSession(session: GameSession): void&lt;br&gt;+ saveNow(): Future&amp;lt;void&amp;gt;&lt;br&gt;+ stop(): void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1460" y="1180" width="360" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="MinesweeperGame" value="&lt;div style='text-align:left'&gt;&lt;b&gt;MinesweeperGame&lt;/b&gt;&lt;br&gt;&lt;br&gt;- session: GameSession&lt;br&gt;- cellSize: double&lt;br&gt;&lt;br&gt;+ onLoad(): Future&amp;lt;void&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="1370" width="260" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="LoginScreen" value="&lt;div style='text-align:left'&gt;&lt;b&gt;LoginScreen&lt;/b&gt;&lt;br&gt;&lt;br&gt;- nicknameInput: String&lt;br&gt;- errorMessage: String?&lt;br&gt;&lt;br&gt;+ validateNickname(): bool&lt;br&gt;+ showError(message: String): void&lt;br&gt;+ login(): void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1460" y="820" width="300" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="MainScreen" value="&lt;div style='text-align:left'&gt;&lt;b&gt;MainScreen&lt;/b&gt;&lt;br&gt;&lt;br&gt;- selectedSection: String&lt;br&gt;- currentUser: User&lt;br&gt;&lt;br&gt;+ openGameSection(): void&lt;br&gt;+ openRulesSection(): void&lt;br&gt;+ openRecordsSection(): void&lt;br&gt;+ openSettingsSection(): void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1460" y="1030" width="330" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="GameScreen" value="&lt;div style='text-align:left'&gt;&lt;b&gt;GameScreen&lt;/b&gt;&lt;br&gt;&lt;br&gt;- session: GameSession&lt;br&gt;- selectedDifficulty: Difficulty&lt;br&gt;- actionMode: String&lt;br&gt;&lt;br&gt;+ selectDifficulty(difficulty: Difficulty): void&lt;br&gt;+ startGame(): void&lt;br&gt;+ changeActionMode(mode: String): void&lt;br&gt;+ updateGameInfo(): void&lt;br&gt;+ showGameResult(): void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="70" y="1250" width="350" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="SettingsScreen" value="&lt;div style='text-align:left'&gt;&lt;b&gt;SettingsScreen&lt;/b&gt;&lt;br&gt;&lt;br&gt;- settings: Settings&lt;br&gt;&lt;br&gt;+ changeTheme(theme: String): void&lt;br&gt;+ toggleSound(): void&lt;br&gt;+ changePlatform(platform: Platform): void&lt;br&gt;+ logout(): void&lt;br&gt;+ showLogoutWarning(): bool&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="500" y="1250" width="350" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="RecordsScreen" value="&lt;div style='text-align:left'&gt;&lt;b&gt;RecordsScreen&lt;/b&gt;&lt;br&gt;&lt;br&gt;- statisticsList: List&amp;lt;Statistics&amp;gt;&lt;br&gt;&lt;br&gt;+ loadStatistics(): void&lt;br&gt;+ showStatisticsByDifficulty(difficulty: Difficulty): void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="960" y="1250" width="370" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="1000" value="1        1" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="User" target="Settings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1001" value="1        0..*" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="Platform" target="Settings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1002" value="1        0..*" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="User" target="GameSession">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1003" value="1        0..*" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="Difficulty" target="GameSession">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1004" value="1        1" style="startArrow=diamondThin;startFill=1;endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="GameSession" target="Minefield">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1005" value="1        1..*" style="startArrow=diamondThin;startFill=1;endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="Minefield" target="Cell">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1006" value="1        0..1" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="GameSession" target="SaveState">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1007" value="1        0..*" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="User" target="SaveState">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1008" value="1        0..*" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="User" target="Statistics">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1009" value="1        0..*" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="Difficulty" target="Statistics">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1010" value="1        0..1" style="startArrow=diamondThin;startFill=0;endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="GameService" target="GameSession">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1011" style="endArrow=open;dashed=1;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="GameService" target="User">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1012" style="endArrow=open;dashed=1;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="GameService" target="Difficulty">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1013" style="endArrow=open;dashed=1;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="GameService" target="SaveState">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1014" style="endArrow=open;dashed=1;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="StorageService" target="User">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1015" style="endArrow=open;dashed=1;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="StorageService" target="Settings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1016" style="endArrow=open;dashed=1;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="StorageService" target="SaveState">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1017" style="endArrow=open;dashed=1;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="StorageService" target="Statistics">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1018" style="endArrow=open;dashed=1;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="LoginScreen" target="User">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1019" style="endArrow=open;dashed=1;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="LoginScreen" target="StorageService">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1020" style="endArrow=open;dashed=1;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="MainScreen" target="User">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1021" style="endArrow=open;dashed=1;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="MainScreen" target="GameScreen">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1022" style="endArrow=open;dashed=1;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="MainScreen" target="SettingsScreen">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1023" style="endArrow=open;dashed=1;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="MainScreen" target="RecordsScreen">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1024" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="GameScreen" target="GameSession">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1025" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="GameScreen" target="Difficulty">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1026" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="GameScreen" target="GameService">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1027" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="SettingsScreen" target="Settings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1028" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="SettingsScreen" target="Platform">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1029" style="endArrow=open;dashed=1;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="SettingsScreen" target="StorageService">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1030" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="RecordsScreen" target="Statistics">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1031" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="RecordsScreen" target="Difficulty">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1032" style="endArrow=open;dashed=1;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="RecordsScreen" target="StorageService">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1033" value="1" style="startArrow=diamondThin;startFill=0;endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="AppController" target="StorageService">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1034" value="1" style="startArrow=diamondThin;startFill=0;endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="AppController" target="GameService">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1035" value="1" style="startArrow=diamondThin;startFill=0;endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="AppController" target="AutoSaveService">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1036" value="0..1" style="endArrow=none;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="AppController" target="GameSession">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1037" style="endArrow=open;dashed=1;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="MinesweeperGame" target="GameSession">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="1038" value="via AppController callbacks" style="endArrow=open;dashed=1;html=1;rounded=0;strokeWidth=1.2;fontSize=12;" edge="1" parent="1" source="MinesweeperGame" target="GameService">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
